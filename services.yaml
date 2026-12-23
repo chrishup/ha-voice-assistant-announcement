@@ -51,6 +51,18 @@ speak:
       selector:
         text:
           multiline: true
+    rewrite_timeout:
+      name: Rewrite Timeout
+      description: Maximum seconds to wait for rewriting before speaking the original message.
+      required: false
+      default: 60
+      selector:
+        number:
+          min: 1
+          max: 300
+          step: 1
+          unit_of_measurement: s
+          mode: box
     send_notification:
       name: Send as Notification
       description: Also send the cleaned message to notification targets.
@@ -60,16 +72,16 @@ speak:
         boolean: {}
     notify_targets:
       name: Notification Targets
-      description: Notify entities to message when Send as Notification is enabled.
+      description: Notify entity IDs or service names (such as notify.mobile_app_phone) to message when enabled.
       required: false
       selector:
-        entity:
+        select:
           multiple: true
-          filter:
-            - domain: notify
+          custom_value: true
+          options: []
     fallback_tts_entity:
       name: Fallback TTS Entity
-      description: TTS entity used when no Voice Assistant is selected or no TTS engine is set on the pipeline.
+      description: TTS entity used only when the selected or Preferred assistant has no TTS engine.
       required: false
       selector:
         entity:
@@ -77,7 +89,7 @@ speak:
             - domain: tts
     response_message_variable:
       name: Response Message Variable
-      description: Optional response key or input_text entity ID (e.g. input_text.last_announcement) to store the final response text if provided.
+      description: Optional response key or existing input_text entity ID. Use the native Response Variable field to capture data in scripts. Metadata-name collisions appear under response_aliases.
       required: false
       example: "response_message"
       selector:
