@@ -1,5 +1,6 @@
 # Matches the Assist/Conversation/TTS/FFmpeg manifests in Home Assistant 2026.12.3.
 homeassistant==2026.12.3
+aiohasupervisor==0.11.0
 gazetteer-matcher==1.1.0
 ha-ffmpeg==3.2.2
 hassil==3.13.1
