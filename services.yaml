@@ -1,0 +1,84 @@
+speak:
+  name: Speak with Voice Assistant
+  description: Validates, optionally rewrites via the assistant's conversation agent, adjusts volume, speaks on media players using the assistant's TTS engine and voice, and optionally sends notifications.
+  fields:
+    message:
+      name: Message
+      description: The message to announce.
+      required: true
+      example: "Dinner is ready."
+      selector:
+        text:
+          multiline: true
+    assistant:
+      name: Voice Assistant
+      description: Select the Voice Assistant pipeline (or Preferred) that will announce the message.
+      required: false
+      selector:
+        assist_pipeline: {}
+    media_players:
+      name: Target Media Players
+      description: Media players to announce the message on.
+      required: true
+      selector:
+        entity:
+          multiple: true
+          filter:
+            - domain: media_player
+    volume_level:
+      name: Volume Level
+      description: Target volume level between 0.0 and 1.0 before speaking.
+      required: false
+      default: 0.7
+      selector:
+        number:
+          min: 0
+          max: 1
+          step: 0.05
+          mode: slider
+    rewrite_with_assistant:
+      name: Rewrite with Voice Assistant
+      description: Rewrite the message using the selected Voice Assistant's conversation agent.
+      required: false
+      default: true
+      selector:
+        boolean: {}
+    rewrite_prompt_template:
+      name: Rewrite Prompt Template
+      description: Prompt sent to conversation.process. Use {message} as the placeholder.
+      required: false
+      default: "Say the following message in your own words and style. '{message}.'"
+      selector:
+        text:
+          multiline: true
+    send_notification:
+      name: Send as Notification
+      description: Also send the cleaned message to notification targets.
+      required: false
+      default: false
+      selector:
+        boolean: {}
+    notify_targets:
+      name: Notification Targets
+      description: Notify entities to message when Send as Notification is enabled.
+      required: false
+      selector:
+        entity:
+          multiple: true
+          filter:
+            - domain: notify
+    fallback_tts_entity:
+      name: Fallback TTS Entity
+      description: TTS entity used when no Voice Assistant is selected or no TTS engine is set on the pipeline.
+      required: false
+      selector:
+        entity:
+          filter:
+            - domain: tts
+    response_message_variable:
+      name: Response Message Variable
+      description: Optional response key or input_text entity ID (e.g. input_text.last_announcement) to store the final response text if provided.
+      required: false
+      example: "response_message"
+      selector:
+        text: {}
